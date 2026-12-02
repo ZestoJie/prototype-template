@@ -44,6 +44,8 @@ backend-template/
 ├── pom.xml
 ├── README.md
 ├── .gitignore
+├── sql/
+│   └── 01_create_database.sql
 └── src/
     └── main/
         ├── java/
@@ -61,8 +63,6 @@ backend-template/
                     └── app.js
 ```
 
-`style.css` is optional until custom styling is added.
-
 All three Java files use this package declaration:
 
 ```java
@@ -75,21 +75,11 @@ Maven generates the `target` folder during builds.
 
 Start MySQL and connect using an administrator account.
 
-Run the following statements individually. Replace the password placeholder with your own local password.
+The repository includes `sql/01_create_database.sql`, which creates the database and application account only. It does not create application tables or define the hackathon schema.
 
-```sql
-CREATE DATABASE IF NOT EXISTS templatetester
-    CHARACTER SET utf8mb4;
+Open the script and replace `REPLACE_WITH_YOUR_PASSWORD` before running it as an administrator.
 
-CREATE USER IF NOT EXISTS 'templatetester'@'localhost'
-    IDENTIFIED BY 'REPLACE_WITH_YOUR_PASSWORD';
-
-GRANT SELECT, INSERT, UPDATE, DELETE
-    ON templatetester.*
-    TO 'templatetester'@'localhost';
-```
-
-If the account already exists, it retains its existing password.
+The script updates the existing account password to the replacement value, so coordinate the password with the team before running it.
 
 Verify its permissions:
 
@@ -97,7 +87,7 @@ Verify its permissions:
 SHOW GRANTS FOR 'templatetester'@'localhost';
 ```
 
-Use an administrator account to create application tables. The application account has permission to read and modify records.
+The application account has permission to read and modify database records. Application tables will be added later when the hackathon schema is defined.
 
 ## 2. Configure Environment Variables
 
@@ -246,17 +236,11 @@ Each teammate should:
 
 Git shares source files. Each teammate's MySQL records remain in their own database.
 
-Add schema and sample-data scripts as application development progresses so everyone can recreate the same tables and demonstration records.
+Use `sql/01_create_database.sql` when recreating the local database and application account. No application schema or sample records are included in this template.
 
 ## Git Ignore Rules
 
-Create `.gitignore` beside `pom.xml` with:
-
-```gitignore
-target/
-.env
-*.log
-```
+`.gitignore` excludes Maven output, local environment files, IDE settings, Java artifacts, and operating-system files. Keep database passwords and `.env` files out of Git.
 
 ## Development Status
 
@@ -264,7 +248,6 @@ The local frontend-to-Javalin-to-MySQL connection has been verified.
 
 The following features remain to be implemented:
 
-- Application tables and sample records
 - Student and staff login
 - Password hashing and verification
 - Server-side role and report-ownership checks
